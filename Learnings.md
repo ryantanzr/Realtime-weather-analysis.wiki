@@ -6,12 +6,23 @@ The 3rd project in my exploration of data engineering, it hopes to deepen my dat
     * Airflow does not fall under any of these stages, but is seen as an ETL/ELT Role.
     * The 5 stages are interchangeable and some of them may be removed.
 
+* **Data Processing Architecture**: In the grand scheme of things, businesses nowadays have 2 main types of infrastructure. Kappa and Lambda.
+    * The completed project at the moment will not fall under these 2 types as I have only covered the ingestion and storage phase. This project acts more like a solid foundation.
+
 ***
 # Apache Kafka
 The core of kafka is that it is a fault-tolerant software that distributes incoming data streams into multiple 'topics' (partitions) throughout multiple machines by way of a pub-sub system and kafka 'topics'.
 
+* **Topics**:
+* **Pub-sub**:
+* **Message brokers**:
+
 ***
 # CassandraDB
 Cassandra is a database with high-write performance, scalability and fault-tolerance due to the absence of traditional locks/transactions, an underlying log-structured merge trees
+
+* **Fault-tolerance**:
+* **Clustering**:
+* **Snitches**:
 
 ***
