@@ -20,7 +20,8 @@ The 3rd project in my exploration of data engineering, it hopes to deepen my dat
     * **Lambda**: Batch and stream processing, scalable and fault-tolerant but requires x2 processing logic and increased maintenance. Good for continuous data pipelining, IoT systems and real-time data processing.
     * **Kappa**: Stream-processing only, theoretically simpler but requires specialized skillset of distributed systems and stream processing. Good for real-time data processing but the strengths lie in lower maintenance.
 
-`Insert Pipeline design here soon.`
+![Pipeline Design](https://github.com/user-attachments/assets/4750db94-de05-43f3-9416-d002f482d81c)
+
     
 
 ***
