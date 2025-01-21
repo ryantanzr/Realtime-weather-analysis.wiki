@@ -8,7 +8,7 @@ The 3rd project in my exploration of data engineering, it hopes to deepen my dat
 
 * **Database vs Data Warehouse vs Data Lake**
     * **Database**: Closely aligned with OLTP, it houses all incoming, highly detailed data. Likely relational
-    * **Data Warehouse**: Closely aligned wth OLAP, houses summarized data coming from ETL pipelines. Always has historical data but not current due to dependency on ETL (can be managed by orchestration). Queries are generally faster than databases but schema is more rigid.
+    * **Data Warehouse**: Closely aligned wth OLAP, houses summarized data coming from ETL pipelines. Always has historical data but not current due to dependency on ETL (can be managed by orchestration). Queries are generally faster than databases but schema is more rigid (thus planning is needed when using a warehouse).
     * **Data Lake**: A database designated to house any kind of data into it (Summarized or raw). Generally used for ML stuff.
 
 * **Data Processing Architecture**: In the grand scheme of things, businesses nowadays have 2 main types of infrastructure. Kappa and Lambda.
