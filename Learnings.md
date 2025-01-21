@@ -6,10 +6,16 @@ The 3rd project in my exploration of data engineering, it hopes to deepen my dat
     * Airflow does not fall under any of these stages, but is seen as an ETL/ELT tool. (Kind of like AWS Glue)
     * The 5 stages are interchangeable and some of them may be removed.
 
+* **Database vs Data Warehouse vs Data Lake**
+    * **Database**: Closely aligned with OLTP, it houses all incoming, highly detailed data. Likely relational
+    * **Data Warehouse**: Closely aligned wth OLAP, houses summarized data coming from ETL pipelines. Always has historical data but not current due to dependency on ETL (can be managed by orchestration). Queries are generally faster than databases but schema is more rigid.
+    * **Data Lake**: A database designated to house any kind of data into it (Summarized or raw). Generally used for ML stuff.
+
 * **Data Processing Architecture**: In the grand scheme of things, businesses nowadays have 2 main types of infrastructure. Kappa and Lambda.
     * The completed project at the moment will not fall under these 2 types as I have only covered the ingestion and storage phase. This project acts more like a solid foundation.
 
 Insert Pipeline design here
+    
 
 ***
 # Apache Kafka
@@ -32,3 +38,17 @@ Cassandra is a database with high-write performance, scalability and fault-toler
 Remember to include images of CQL design and stuff.
 
 ***
+# Docker
+
+## Volumes
+
+
+## Commands
+docker compose up -d : Builds, creates and runs the containers in the background (detached mode) due to the -d flag.
+docker compose start [Service Name]: Runs the current container/service
+docker compose stop [Service Name]: Stops the current container/service
+
+### Cassandra-Docker commands
+docker exec -it <cluster_name> cqlsh : Access the CQL query shell
+docker exec -it <cluster_name> status: See the cluster status
+docker exec -it <cluster_name> status: See the cluster information (storage details and stuff)
