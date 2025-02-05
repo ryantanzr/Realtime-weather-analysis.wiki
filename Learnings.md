@@ -62,10 +62,10 @@ Remember to include images of CQL design and stuff.
 * `docker exec -it <cluster_name> status`: See the cluster information (storage details and stuff)
 
 ## Extending Images
-A common practice in modern SWE, there are a list of reasons why one would do so but in this case, I extended the image as I needed to add package dependencies to the airflow image (quixstreams).
+A common practice in modern SWE, there are a list of reasons why one would do so but in this case, I extended the image as I needed to add package dependencies to the airflow image (`quixstreams`).
 
 * **How-to**: 
-    1. You need a dockerfile that runs the pip installer on the extended image. 
-    2. The image in the compose file must also use a different image name so docker knows to run the dockerfile. 
-    3. If we need >1 requirements, create a requirements.txt file and dump the required packages there. 
-    4. Afterwards, run docker build . --tag <custom image name>
+    1. You need a `dockerfile` that runs the pip installer on the extended image. 
+    2. The image in the compose file must also use a different image name so docker knows to run the `dockerfile`. 
+    3. If we need >1 requirements, create a `requirements.txt` file and dump the required packages there. 
+    4. Afterwards, run `docker build . --tag <custom image name>`
