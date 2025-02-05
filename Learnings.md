@@ -25,13 +25,15 @@ _Image generated with mermaidchart_
 
 ***
 # Apache Kafka
-The core of kafka is that it is a fault-tolerant software that distributes incoming data streams into multiple 'topics' (partitions) throughout multiple machines by way of a pub-sub system and kafka 'topics'.
+The core of kafka is that it is a fault-tolerant software that distributes incoming data streams into multiple 'topics' (partitions), achiving throughout multiple machines by way of a pub-sub system and kafka 'topics'.
 
-* **Topics**:
-* **Pub-sub**:
-* **Message brokers**:
-
-Insert image of Kafka topic design here
+* **Pub-sub**: A core idea that Kafka is built around. The broker can have 0..n producers/consumers which reads from the topics.
+* **Topics**: The user-defined partitions to which we produce/consume from. They are best described as distributed commit log files as the messages are sorted, replayable with 1..n consumers, stored on disk, and very scalable.
+* **Persistence**: Using a write-ahead log, messages are first stored on disk before system acknowledgement. Combine this with its distributed nature, advancements in disks, configurable retention (expiry dates) and configurable fault tolerance (acks field), Kafka is able to have persistent messages.
+* **Offsets**: Analagous to SQL cursors, this feature allows repeatable reads of each topic. This feature is additionally achieved by the structure of the topics
+* **Throughput**: Acheived by sequential I/O, zero-copy techniques, storage of messages in binary format and more. Kafka can achieve high volumes of data streams. (The first 2 techniques deserve their own readings).
+    * Sequential I/O versus Random I/O:
+    * Zero-Copy Techniques:
 
 ***
 # CassandraDB
@@ -58,3 +60,12 @@ Remember to include images of CQL design and stuff.
 * `docker exec -it <cluster_name> cqlsh`: Access the CQL query shell
 * `docker exec -it <cluster_name> status`: See the cluster status
 * `docker exec -it <cluster_name> status`: See the cluster information (storage details and stuff)
+
+## Extending Images
+A common practice in modern SWE, there are a list of reasons why one would do so but in this case, I extended the image as I needed to add package dependencies to the airflow image (quixstreams).
+
+* **How-to**: 
+    1. You need a dockerfile that runs the pip installer on the extended image. 
+    2. The image in the compose file must also use a different image name so docker knows to run the dockerfile. 
+    3. If we need >1 requirements, create a requirements.txt file and dump the required packages there. 
+    4. Afterwards, run docker build . --tag <custom image name>
