@@ -28,9 +28,11 @@ _Image generated with mermaidchart_
 This project builds on-top of my airflow basics (Working with Taskflow, familiarisation with airflow UI, playing with some configurations)
 
 * **Task grouping**: An expansion on the `task` decorator, allowing for more organisation of tasks in a dag.
-* **Mixing of pre-built operators and taskflow**: A rather undocumented part of airflow development but it seems possible, just be careful as this is unexplored territory.
 * **Airflow variables**: Analagous to Unity variables even in use-cases, its a key-value store often used for configurations. note to NOT use this for inter-task communication as XCom exists for that.
 * **Sensors**: A mechanism allowing Event-driven pipelining. Airflow boasts a wide library of prebuilt ones for common uses with other related softwares but allow easily allows for custom made ones. With taskflow, you can denote a sensor with the decorator`task.sensor`
+
+* **Mixing of pre-built operators and taskflow**: A rather uncommon side of airflow development, but is possible. Just have to be familiar with core concepts from traditional and taskflow API.
+* **Image extension**: When adding additional dependencies from pip, you need to get involved with docker. (Refer below)
 
 ***
 # Apache Kafka
@@ -48,18 +50,28 @@ The core of kafka is that it is a fault-tolerant software that distributes incom
 # CassandraDB
 Cassandra is a database with high-write performance, scalability and fault-tolerance due to the absence of traditional locks/transactions, an underlying log-structured merge trees
 
-* **Fault-tolerance**:
-* **Clustering**:
-* **Snitches**:
+* **Fault-tolerance**: Cassandra achieves this with a combination of its distributed architecture, tunable consistency, hinted-handoff, anti-entropy repair and replication.
+    * **Distributed Architecture**: Picture the database as a non-trivial connected graph as it is a peer-to-peer system. Every cluster node and handle Read/Write requests.
+    * **Tunable Consistency**: One can configure the acknowledgements read/write operations require in the operation.
+        * `ONE`: Only one replica must acknowledge the operation.
+        * `QUORUM`: A majority of replicas must acknowledge the operation.
+        * `ALL`: All replicas must acknowledge the operation.
+    * **Hinted-handoff**: Should nodes be temporarily down, there will be hints that replay when the node comes back online, ensuring no data is lost.
+    * **Anti-entropy repair**: A repair process to ensure no data inconsistencies.
+    * **Data replication**: Using a replication factor that can be configured in the code, cassandra ensures >1 replica of data in another cluster node.
+* **Snitches**: determine the network topology of the cluster (where the nodes are), helping Cassandra optimize data replication and query routing.
+    * **Data Replication**: Ensuring replicas are stored in different physical locations for fault tolerance.
+    * **Query Routing**: Optimizing read/write operations by routing requests to the closest node.
 
-Remember to include images of CQL design and stuff.
+![Screenshot 2025-02-10 at 11 55 12 PM](https://github.com/user-attachments/assets/0a314f51-c733-43ea-b81b-f7c08e0ac851)
+_Proof of pipeline working_
 
 ***
 # Docker
+The containerisation software in modern day development, it allows for isolated development environments accross different projects on the same machine.
 
 ## Volumes
 Allowing persistent storage, volumes are essential for databases (e.g., Cassandra) to persist data across container restarts.
-
 
 ## Commands
 * `docker compose up -d`: Builds, creates and runs the containers in the background (detached mode) due to the -d flag.
