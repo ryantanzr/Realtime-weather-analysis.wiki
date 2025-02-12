@@ -31,7 +31,7 @@ This project builds on-top of my airflow basics (Working with Taskflow, familiar
 * **Airflow variables**: Analagous to Unity variables even in use-cases, its a key-value store often used for configurations. note to NOT use this for inter-task communication as XCom exists for that.
 * **Sensors**: A mechanism allowing Event-driven pipelining. Airflow boasts a wide library of prebuilt ones for common uses with other related softwares but allow easily allows for custom made ones. With taskflow, you can denote a sensor with the decorator`task.sensor`
 
-* **Mixing of pre-built operators and taskflow**: A rather uncommon side of airflow development, but is possible. Just have to be familiar with core concepts from traditional and taskflow API.
+* **Mixing of pre-built operators and taskflow**: A rather uncommon side of airflow development, but is possible. Just have to be familiar with core concepts from traditional and taskflow API. (Not done here though)
 * **Image extension**: When adding additional dependencies from pip, you need to get involved with docker. (Refer below)
 
 ***
@@ -43,8 +43,8 @@ The core of kafka is that it is a fault-tolerant software that distributes incom
 * **Persistence**: Using a write-ahead log, messages are first stored on disk before system acknowledgement. Combine this with its distributed nature, advancements in disks, configurable retention (expiry dates) and configurable fault tolerance (acks field), Kafka is able to have persistent messages.
 * **Offsets**: Analagous to SQL cursors, this feature allows repeatable reads of each topic. This feature is additionally achieved by the structure of the topics
 * **Throughput**: Acheived by sequential I/O, zero-copy techniques, storage of messages in binary format and more. Kafka can achieve high volumes of data streams. (The first 2 techniques deserve their own readings).
-    * Sequential I/O versus Random I/O:
-    * Zero-Copy Techniques:
+    * **Sequential I/O versus Random I/O**: Writing data sequentially to disk is faster than random I/O.
+    * **Zero-Copy Techniques**: Kafka bypasses the application layer, transferring data directly from disk to the network socket, reducing CPU overhead.
 
 ***
 # CassandraDB
