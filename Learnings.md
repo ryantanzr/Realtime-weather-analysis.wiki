@@ -89,9 +89,8 @@ Docker containers generally default to a 'bridge' network that allows for commun
 * `docker network <container_name> -f "{{json .NetworkSettings.Networks }}"`: Inspects which network the containers are attached to
 
 ### Cassandra-Docker commands
-* `docker exec -it <cluster_name> cqlsh`: Access the CQL query shell
-* `docker exec -it <cluster_name> status`: See the cluster status
-* `docker exec -it <cluster_name> status`: See the cluster information (storage details and stuff)
+* `docker exec -it <cassandra_container_name> cqlsh`: Access the CQL query shell
+* `docker exec -it < cassandra_container_name > nodetool status`: See the cluster status
 
 ## Extending Images
 A common practice in modern SWE, there are a list of reasons why one would do so but in this case, I extended the image as I needed to add package dependencies to the airflow image (`quixstreams`). One could also add custom scripts or configurations, set environment variables, and/or verride entry points or commands.
