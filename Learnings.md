@@ -72,6 +72,20 @@ Cassandra is a database with high-write performance, scalability and fault-toler
 _Proof of pipeline working_
 
 ***
+# Redis
+A recently popularised database that is commonly used as a cache for database queries and more. It is known to be very fast due to storage of data in RAM and uses a single thread with I/O multiplexing.
+
+* `RAM`: Other than its lightning speed, the storage in memory enables redis to access common DSAs, allowing it to solve problems fast.
+* `I/O Multiplexing`: Uses a library called `ae` (Abstract Event) to implement its event loop. This library is a simple wrapper around system-specific I/O multiplexing mechanisms like epoll (Linux), kqueue (BSD/macOS), or select (fallback).
+* `Single-Threaded Event Loop`: Though counter-intuitive, using a higher level mechanism avoids OS overhead of context switching (on a thread-level) and locking (a problem with multithreaded applications).
+
+* `Memory Management with redis`: By default Redis acts like a hashmap, continuously expanding its memory usage if no limit is specified. To prevent impacting other programs, it is essential to set a memory limit using the `maxmemory` configuration parameter. However, setting this limit to be too little can lead to memory thrashing (frequent evictions and performance degradation), while too much can starve other applications. 
+
+***
+# Postgres
+
+
+***
 # Docker
 The containerisation software in modern day development, it allows for isolated development environments accross different projects on the same machine.
 
