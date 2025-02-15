@@ -85,8 +85,9 @@ Docker containers generally default to a 'bridge' network that allows for commun
 * `docker compose up -d`: Builds, creates and runs the containers in the background (detached mode) due to the -d flag.
 * `docker compose start [Service Name]`: Runs the current container/service
 * `docker compose stop [Service Name]`: Stops the current container/service
-* `docker network prune`: Removes unused networks
 * `docker network <container_name> -f "{{json .NetworkSettings.Networks }}"`: Inspects which network the containers are attached to
+* `docker network/system/volume prune -f`: Removes unused networks/stopped containers, unused networks, and dangling images/volumes
+
 
 ### Cassandra-Docker commands
 * `docker exec -it <cassandra_container_name> cqlsh`: Access the CQL query shell
