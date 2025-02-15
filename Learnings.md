@@ -84,7 +84,10 @@ A recently popularised database that is commonly used as a cache for database qu
 ***
 # Postgres
 
-
+* `Effective_buffer_size`: This parameter estimates the amount of memory available for caching data at the OS & DB level. It is used by the query planner to make decisions about whether to use an index or perform a sequential scan. Note that this only tells PostgreSQL how much memory is available, no allocation is done. 
+    * Recommendation: Set effective_cache_size to 50-75% of the total system memory
+* `shared_buffers`: This parameter controls the amount of memory PostgreSQL uses for caching data in memory. It is the primary memory area used by PostgreSQL to cache table and index data.
+    * Recommendation: set to 25-40% of the total system memory for dedicated PostgreSQL servers.
 ***
 # Docker
 The containerisation software in modern day development, it allows for isolated development environments accross different projects on the same machine.
