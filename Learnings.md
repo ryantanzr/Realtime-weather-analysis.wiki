@@ -78,10 +78,15 @@ The containerisation software in modern day development, it allows for isolated 
 ## Volumes
 Allowing persistent storage, volumes are essential for databases (e.g., Cassandra) to persist data across container restarts.
 
+## Networks
+Docker containers generally default to a 'bridge' network that allows for communication between different containers.
+
 ## Commands
 * `docker compose up -d`: Builds, creates and runs the containers in the background (detached mode) due to the -d flag.
 * `docker compose start [Service Name]`: Runs the current container/service
 * `docker compose stop [Service Name]`: Stops the current container/service
+* `docker network prune`: Removes unused networks
+* `docker network <container_name> -f "{{json .NetworkSettings.Networks }}"`: Inspects which network the containers are attached to
 
 ### Cassandra-Docker commands
 * `docker exec -it <cluster_name> cqlsh`: Access the CQL query shell
