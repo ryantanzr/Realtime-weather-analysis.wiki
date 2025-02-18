@@ -18,7 +18,15 @@ The 3rd project in my exploration of data engineering, it hopes to deepen my dat
 ## [Change Data Capture (CDC)](https://www.astronomer.io/blog/change-data-capture-in-apache-airflow-part-1/)
 
 
-### Star Schema
+### [Star Schema](https://www.databricks.com/glossary/star-schema)
+The simplest schema that many warehouses are built upon, it has a fact table at the core comprising of business "facts" (transaction details) and many dimension tables representing the points of a star.
+
+* **Fact Table**: The central table in a star schema that stores the business facts, measurements, metrics, or events being analyzed. It typically contains foreign keys referencing the dimension tables.
+
+* **Dimension Table**: A table in a star schema that stores descriptive attributes related to the facts.  Dimensions provide context for the facts (e.g., time, location, product, customer).
+
+* **When to use**: When n to n relationships are involved, aggregation operations and large data volumes. (e.g. Warehouse management, transaction tracking, sales analysis)
+
 
 ![Pipeline Design](https://github.com/user-attachments/assets/3f87e6bc-b7ea-4d15-a276-59af0ad70f1c)
 _Image generated with mermaidchart_    
