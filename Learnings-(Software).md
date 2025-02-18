@@ -21,8 +21,8 @@ The core of kafka is that it is a fault-tolerant software that distributes incom
     * **Zero-Copy Techniques**: Kafka bypasses the application layer, transferring data directly from disk to the network socket, reducing CPU overhead.
 
 ***
-# CassandraDB
-Cassandra is a database with high-write performance, scalability and fault-tolerance due to the absence of traditional locks/transactions, an underlying log-structured merge trees
+# CassandraDB (OLTP)
+Cassandra is a database with high-write performance, scalability and fault-tolerance due to the absence of traditional locks/transactions, an underlying log-structured merge trees. 
 
 * **Fault-tolerance**: Cassandra achieves this with a combination of its distributed architecture, tunable consistency, hinted-handoff, anti-entropy repair and replication.
     * **Distributed Architecture**: Picture the database as a non-trivial connected graph as it is a peer-to-peer system. Every cluster node and handle Read/Write requests.
