@@ -15,6 +15,10 @@ The 3rd project in my exploration of data engineering, it hopes to deepen my dat
     * **Lambda**: Batch and stream processing, scalable and fault-tolerant but requires x2 processing logic and increased maintenance. Good for continuous data pipelining, IoT systems and real-time data processing.
     * **Kappa**: Stream-processing only, theoretically simpler but requires specialized skillset of distributed systems and stream processing. Good for real-time data processing but the strengths lie in lower maintenance.
 
+  
+![Pipeline Design, after stage 2](https://github.com/user-attachments/assets/e045b744-262b-4e8d-91dd-663879c4e5c9)
+_Image generated with mermaidchart_  
+
 ## [Change Data Capture (CDC)](https://www.astronomer.io/blog/change-data-capture-in-apache-airflow-part-1/)
 
 
@@ -27,9 +31,6 @@ The simplest schema that many warehouses are built upon, it has a fact table at 
 
 * **When to use**: When n to n relationships are involved, aggregation operations and large data volumes. (e.g. Warehouse management, transaction tracking, sales analysis)
 
-
-![Pipeline Design](https://github.com/user-attachments/assets/3f87e6bc-b7ea-4d15-a276-59af0ad70f1c)
-_Image generated with mermaidchart_    
 
 # Data storage 
 
