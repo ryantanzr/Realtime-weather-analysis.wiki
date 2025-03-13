@@ -14,10 +14,7 @@ The 3rd project in my exploration of data engineering, it hopes to deepen my dat
     * The completed project _**will not**_ fall under these 2 types as I have only covered the `ingestion` and `storage phase.` Leaving only a solid foundation. How the `computation` and `consumption` phase of the pipeline goes will then classify it under the 2 main architectures.
     * **Lambda**: Batch and stream processing, scalable and fault-tolerant but requires x2 processing logic and increased maintenance. Good for continuous data pipelining, IoT systems and real-time data processing.
     * **Kappa**: Stream-processing only, theoretically simpler but requires specialized skillset of distributed systems and stream processing. Good for real-time data processing but the strengths lie in lower maintenance.
-
-  
-![Pipeline Design, after stage 2](https://github.com/user-attachments/assets/e045b744-262b-4e8d-91dd-663879c4e5c9)
-_Image generated with mermaidchart_  
+ 
 
 ## [Change Data Capture (CDC)](https://www.astronomer.io/blog/change-data-capture-in-apache-airflow-part-1/)
 
